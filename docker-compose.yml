@@ -1,0 +1,96 @@
+services:
+  kafka:
+    image: bitnami/kafka:3.7.0
+    container_name: demo-kafka
+    environment:
+      - KAFKA_CFG_NODE_ID=1
+      - KAFKA_CFG_PROCESS_ROLES=broker,controller
+      - KAFKA_CFG_CONTROLLER_QUORUM_VOTERS=1@kafka:9093
+      - KAFKA_CFG_LISTENERS=PLAINTEXT://:9092,CONTROLLER://:9093
+      - KAFKA_CFG_ADVERTISED_LISTENERS=PLAINTEXT://kafka:9092
+      - KAFKA_CFG_LISTENER_SECURITY_PROTOCOL_MAP=CONTROLLER:PLAINTEXT,PLAINTEXT:PLAINTEXT
+      - KAFKA_CFG_CONTROLLER_LISTENER_NAMES=CONTROLLER
+      - KAFKA_CFG_OFFSETS_TOPIC_REPLICATION_FACTOR=1
+      - KAFKA_CFG_TRANSACTION_STATE_LOG_REPLICATION_FACTOR=1
+      - KAFKA_CFG_TRANSACTION_STATE_LOG_MIN_ISR=1
+      - KAFKA_CFG_AUTO_CREATE_TOPICS_ENABLE=false
+    ports:
+      - "9092:9092"
+    networks: [demo]
+    volumes:
+      - ./scripts:/scripts
+
+  tools:
+    image: bitnami/kafka:3.7.0
+    networks: [demo]
+    depends_on: [kafka]
+    volumes:
+      - ./scripts:/scripts
+
+  redis:
+    image: redis:7-alpine
+    container_name: demo-redis
+    ports: ["6379:6379"]
+    networks: [demo]
+
+  ai-service:
+    build: ./ai-service
+    container_name: demo-ai
+    ports: ["8000:8000"]
+    networks: [demo]
+
+  flink-jobmanager:
+    image: flink:1.18.1-scala_2.12-java11
+    container_name: demo-flink-jm
+    networks: [demo]
+    ports:
+      - "8081:8081"
+    environment:
+      - |
+        FLINK_PROPERTIES=
+        jobmanager.rpc.address: flink-jobmanager
+        taskmanager.numberOfTaskSlots: 2
+    command: jobmanager
+    volumes:
+      - ./flink-job/target:/jars
+
+  flink-taskmanager:
+    image: flink:1.18.1-scala_2.12-java11
+    container_name: demo-flink-tm
+    networks: [demo]
+    depends_on: [flink-jobmanager]
+    environment:
+      - |
+        FLINK_PROPERTIES=
+        jobmanager.rpc.address: flink-jobmanager
+        taskmanager.numberOfTaskSlots: 2
+    command: taskmanager
+
+  maven:
+    image: maven:3.9-eclipse-temurin-11
+    working_dir: /workspace
+    networks: [demo]
+    volumes:
+      - ./:/workspace
+
+  # producer:
+  #   build: ./producer
+  #   depends_on: [kafka]
+  #   networks: [demo]
+
+  producer:
+    build: ./producer
+    depends_on: [kafka]
+    networks: [demo]
+    volumes:
+      - ./producer/samples:/app/samples
+    environment:
+      - XML_SAMPLES_DIR=/app/samples
+
+  consumer:
+    build: ./consumer
+    depends_on: [kafka]
+    networks: [demo]
+
+networks:
+  demo: {}

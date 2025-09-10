@@ -1,0 +1,14 @@
+<round time="1736600000">
+  <game>
+    <players>
+      <player seat="0" id="alice"/>
+      <player seat="1" id="bob"/>
+    </players>
+    <actions>
+      <a id="6" gv0="210,999" gv1="180,888"/>
+      <a id="1" rt="5"/>
+      <a id="1" rt="15"/>
+      <a id="1" rt="30"/>
+    </actions>
+  </game>
+</round>

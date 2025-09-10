@@ -1,0 +1,33 @@
+<round time="1736601234">
+  <game>
+    <players>
+      <player seat="0" id="alice"/>
+      <player seat="1" id="bob"/>
+    </players>
+    <actions>
+      <!-- 开局棋力 -->
+      <a id="6" gv0="220,100" gv1="180,200"/>
+      <!-- 20 步棋，seat 轮流走 -->
+      <a id="1" seat="0" rt="5"  move="兵三进一"/>
+      <a id="1" seat="1" rt="8"  move="卒七进一"/>
+      <a id="1" seat="0" rt="12" move="马二进三"/>
+      <a id="1" seat="1" rt="18" move="马八进七"/>
+      <a id="1" seat="0" rt="25" move="车一平二"/>
+      <a id="1" seat="1" rt="32" move="车九平八"/>
+      <a id="1" seat="0" rt="40" move="炮二平四"/>
+      <a id="1" seat="1" rt="48" move="炮八平六"/>
+      <a id="1" seat="0" rt="55" move="兵五进一"/>
+      <a id="1" seat="1" rt="62" move="卒五进一"/>
+      <a id="1" seat="0" rt="70" move="马八进七"/>
+      <a id="1" seat="1" rt="78" move="马二进三"/>
+      <a id="1" seat="0" rt="85" move="车二进四"/>
+      <a id="1" seat="1" rt="92" move="车八进六"/>
+      <a id="1" seat="0" rt="100" move="炮四进五"/>
+      <a id="1" seat="1" rt="108" move="炮六进五"/>
+      <a id="1" seat="0" rt="115" move="兵七进一"/>
+      <a id="1" seat="1" rt="122" move="卒三进一"/>
+      <a id="1" seat="0" rt="130" move="马七进六"/>
+      <a id="1" seat="1" rt="138" move="马三进四"/>
+    </actions>
+  </game>
+</round>
